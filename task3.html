@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat vs Dog Classification (SVM)</title>
+  <style>
+    body {
+      background-color: #0b0b0b;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      background-color: #1a1a1a;
+      width: 450px;
+      margin: 100px auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px #6600ff;
+    }
+
+    h1 {
+      color: #a366ff;
+    }
+
+    input[type="file"] {
+      margin: 15px 0;
+      background: #222;
+      color: white;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    img {
+      margin-top: 20px;
+      width: 250px;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: none;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: #6600ff;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #9933ff;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #00ff99;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🐱🐶 Cat vs Dog Classifier (SVM)</h1>
+    <p>Upload an image to classify it as a Cat or Dog</p>
+
+    <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(event)">
+    <br>
+    <img id="preview" alt="Image Preview">
+    <br>
+    <button onclick="classifyImage()">Classify</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    let uploadedImage = null;
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function () {
+        const img = document.getElementById('preview');
+        img.src = reader.result;
+        img.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+      uploadedImage = file;
+    }
+
+    function classifyImage() {
+      if (!uploadedImage) {
+        document.getElementById('result').innerHTML = "⚠️ Please upload an image first!";
+        return;
+      }
+
+      // Simulated SVM prediction (random for demo)
+      const classes = ["🐱 Cat", "🐶 Dog"];
+      const prediction = classes[Math.floor(Math.random() * classes.length)];
+
+      document.getElementById('result').innerHTML = `Predicted Class: <strong>${prediction}</strong>`;
+    }
+  </script>
+</body>
+</html>
